@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        .container{
+            display: flex;
+            flex-direction:row;
+        }
+        .content{
+            background-color: aquamarine;
+            margin: 2px;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        .kecil{
+            flex-grow: 1;
+        }
+        .besar{
+            flex-grow: 5;
+        }
+    </style>
+    <div class="container">
+        <div class="content kecil">A</div>
+        <div class="content besar">B</div>
+        <div class="content kecil">C</div>
+        <div class="content besar">D</div>
+        <div class="content kecil">E</div>
+        <div class="content besar">F</div>
+        <div class="content kecil">G</div>
+    </div>
+</body>
+</html>

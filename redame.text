@@ -1,0 +1,106 @@
+Normal flow => bagaima web browser menampilkan layout halaman html secara default,
+ketika kita tidak mengubah dan menambah layout css maka web browser akan manampilkan halaman secara Normal flow
+
+Web browser akan menampilkan urutan sesuai dengan posisi kode html, meskipun kita menambahkan kode css
+
+
+mengubah nilai display pada komponen html, dari yg tadinya block jadi inline,begitupun sebaliknya
+inline(hanya mengmabil tempat secukupnya), block(mengambil tempat full kiri kanan sebaris)
+inline-lock(seperti inline cmn kita bisa atur lebar & tingginya), none(komponen akan dihapus dan tdk ditampilkan)
+
+flexbox layout bertujuan utk menyediakan cara yg lebih efisien utk menata letak, menyelaraskan, dan mendistribusikan ruang antar item dlm wada(container), bahkan ketika ukurannya tidak diketahui dan/atau dinamis(sehingga disebut fleksibel)
+flexbox layout : sesuai utk komonen aplikasi & layout skala kecil
+grid layout : layout skala besar
+
+flex container : sebuah komponen yg kita set displaynya flex,(didalamnya namanya flex item/child element dari flex container(harus langsung ya, kalau child dari flex item berarti bukan child flex container)), display value flex(utk membuat flex container)
+secara default, flex item akan ditampilakan dar kiri->kanan, kita bisa ubah dengan= flex-directions:(row(vertikal),column(horizontal))
+
+defaultnya flex item akan ditambilkan dalam satu baris row/column, namun kalau pgn beda bisa pake atribut= flex-wrap
+
+.selain flex container, kita juga bisa melakukan pengaturan ke flex item, secara default urutan flex item akan ditampilkan sesuai urutan yg dibuat, kita bisa mengubah urutannya dengan atribut= order
+
+flex-grow adalah properti CSS pada Flexbox yang berfungsi mendistribusikan sisa ruang kosong di dalam flex container ke masing-masing flex item secara proporsional. Ketika total ukuran dasar (width, height, atau flex-basis) dari seluruh elemen di dalam wadah lebih kecil daripada ukuran wadah itu sendiri, 
+browser akan menghitung sisa ruang yang tersedia dan membaginya berdasarkan nilai perbandingan angka yang diberikan pada tiap elemen. Elemen dengan nilai default 0 tidak akan mengalami perubahan ukuran dasar,
+sedangkan elemen dengan nilai positif akan menerima jatah ruang tambahan yang dihitung dari hasil pembagian nilai flex-grow elemen tersebut terhadap total keseluruhan nilai flex-grow pada baris tersebut, sehingga menghasilkan dimensi akhir render yang lebih besar.
+
+flex-grow(berkembang), flex-shrink(menyusut, semakin besar angka nya semakin menyusut juga).Keduanya Kemampuan flex item
+
+.flex-basis : menetapkan ukurannya berapa, tidak mengambil sisa ruang,misal 200px, maka dia akan mengambil 200px,tetapi dia juga bisa melebar atau menyusut, bagaimana dengan grow/shrink nya.Minimalnya 300px
+
+.flex item bisa kita rapikan/selaraskan : 
+1.justify-content:menentukan jarak antar flex item(flex-start,flex-end,center,space-between,space-around,space-evenly)
+2.aligns-items bisa digunakan utk perataan flex item secara cross-axis(flex-start,flex-end,center,stretch,baseline)
+3.align-content : menyelaraskan item seperti justify-content.Hanya bisa dilakukan jika menggunkan flex wrap dengan nilai wrap atau wrap-reverse
+4.gap : menambahkan jarak(row/column) antar flex item, sebelumnya pake margin(not recomended when you use flexbox)
+
+Grid layout : sistem layout berbasis grid 2d, mengatasi permasalahan layout yg kompleks
+Grid Container : gunakan atribut (display:grid) utk membuat grid container, saat menggunkan grid container, secara default hanya terdapat satu kolom sehingga tampilan awal seperti normal flow
+Bentuk Grid itu mirip seperti tabel
+Grid terminology : 
+1.Grid Container ; komponenet yg mengunakan display grid
+2.Grid item : Komponen children langsung dari grid container
+3.Grid line : garis pemisah dalam grid vertikal/horizontal
+4.Grid cell : area didalam kolom & baris yg dipisahkan oleh grid line
+5.Grid track : bagian antara dua gridline bisa dibilang baris
+6.Grid area : total area dari beberapa grid cell
+
+GRID template : menentukan kolom dan baris dalam grid
+1.grid-template-columns : menentukan kolom
+2.grid-template-rows : menentukan baris
+
+Grid Items : memilih kolom,baris atau area.Bisa ditentukan mulai dari kolom/baris berapa.Mempermudah dgn menamai row & column template
+1.grid-column-start
+2.grid-column-end
+3.grid-row-start
+4.grid-row-end
+kita bisa buat gridline dgn menggunakan [namaline]
+
+grid-template-areas : membuat grid area
+grid-area : menentukan grid item muncul dimaana
+Grid area bisa diberi nama juga. PEnggunaanya lebih mudah dibadning grid item start dan End/grid line
+Grid Alignment 
+1.justify-content : bagaimaan web browsermenentukan jarak antar grid column
+2.aligns-content:
+3.justify-items : grid line gk keubah, hanya isi di dalamnya/cell nya.Penyelarasan dilevel grid item didalam grid cell
+4.align-items : penyelarasan di level grid cell
+justify-align & align-self : salah satu grid aja nggak ke semuanya kyk justify & align content/item
+GAp: menambah jarak antar grid cell(row-gap,column-gap)
+
+saat membuat layout yg kompleks kita sering menjadikan grid item menajadi grid container lagi,
+walaupun grid item tersebut merupakan grid container, namun kadang kita ingin aturan row & columnnya ingin mengikuti aturan grid container diatasnya
+pada kasus seperti ini kita bisa gunakan Subgrid
+Multiple column layout : cara untuk membuat tata letak seperti didalam koran
+cara untuk membuat column : column-count.
+column-width : menetukan lebar kolom tanpa peduli jumlah kolom yang dibuat
+column-rule : mengatur border dari column
+column-gap : mengatur jarak column
+
+Float(biasanya digunakan pada gambar) = float(right,left,etc)
+
+Positioning : meletakan posisi elemen di tempat yang tidak sesuai dengan nornal flow
+position : mengubah posisi elemen,defaultnya static(ditempatkan sesuai normal flow)\
+
+Relative positioning posisi mirip static positioning,namun setelah ditempatkan, kita bisa mengubah posisi elemen, pada static positioning, mengubah posisi tidak akan berdampak apapun
+Absolute : menghapus elemen dari normal flow, bahkan tidka ada spca yg digunkaan sama sekali.Posisi awal (relative ke posisi terdekat dengan selemen sebelumnya, jika tdk ada berarti di awal block parentnya)
+elemen akan saling menumpuk jika saat menggunkan relative & Absolute defaultnya juga posisinya akan berada diatas elemnt yg static, how to change posisi tumpukanny?
+gunkaan atribut z-index( secara default bernilai auto/0), semakin tinggi nilainya semalin diatas posisiny
+z-index
+
+fixed postioning : mirip absolute, tapi dia akan relative ke viewport(halaaman wb yg terlihat), jika kita scroll, maka elemen fixed akan diam ditempat tidak mengikuti scrollannya
+sticky positioning : gabungan antara relative & fixed position(cocok utk menu)
+
+fr(fraction) : sering digunakan saat membuat layout
+fr : sisa ruang dalam grid, misal jika sisa ruang adalah 100px, dan total fr adalah 20fr, maka 1fr bernilai 50px, perhitungan fr mirip dgn flex-grow 
+
+media queries : fitur yg digunakan utk memodifikasi tampilan web sesuai dgn kondisi device,web browser atau system setting milik pengguna,berbeda device+ukurannya, mengubah tampilan sesuai dgn kondisi perangkat pengguna
+
+utk menggunakannya bisa lakukan di html ketika menggunakan file css yg berbeda/bisa langsung menggunakan @media di file css yg kita buat
+
+selain menggunakan media query du html kita juga bisa lgsg  menggunakan media query di file css menggunakan @media
+@media memiliki aturan penulisan : @media MediaType Operator MediaFeature Operator MediaFeature
+operator(and(kombinasi mediafeature & semua wajib terpenuhi),or(kobinasi mediafeature dan wajib salah satu),not(tdk boleh memenuhi aturan media MediaFeature yg ditentukan))
+
+referensi media feature ukuran2 layar & perangkat yg digunakan: w3school/css/css_rwd_mediaqueries.asp -> typical device breakpoints
+
+Untuk apa membuat elemnt, tapi harus dihilangkan?Sebenarnya banyak kegunaan misal membuat Menu bar yg diklik muncul gak diklik hilang
+Display none 
